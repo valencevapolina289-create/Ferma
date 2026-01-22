@@ -1,0 +1,164 @@
+@use '../helpers' as *;
+
+.welcome {
+    position: relative;
+    padding-top: fluid(120, 70);
+    padding-bottom: fluid(230, 40);
+    margin-bottom: fluid(170, 30);
+    
+
+    &::before {
+        position: absolute;
+
+        content: '';
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("../images/welcome/image-decor-top-small.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        z-index: 1;
+
+        @include mobile {
+            width: rem(1000);
+            height: rem(94);
+        }
+    }
+
+    &::after {
+        position: absolute;
+
+        content: '';
+        bottom: 0;
+        left: 0;
+        width: 100%; 
+        height: 100%;
+        background-image: url("../images/welcome/image-decor-top-small.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        z-index: 1;
+        transform: rotate(180deg);
+
+        @include mobile {
+            width: rem(1000);
+            height: rem(94);
+        }
+    }
+
+    &-inner {
+        display: flex;
+        column-gap: fluid(40, 20);
+        justify-content: center;
+        align-items: center;
+
+        padding-left: fluid(160, 120);
+        padding-top: fluid(170, 25);
+        padding-bottom: fluid(70, 90);
+        //margin-bottom: fluid(470, 140);
+
+        @include tablet {
+            flex-direction: column-reverse;
+            row-gap: rem(40);
+        }
+    }
+
+    &__images {
+        position: relative;
+    }
+
+    &__image-main-wrapper {
+        position: relative;
+
+        width: fluid(341, 240);
+    }
+
+    &__image-child{
+        position: absolute;
+        top: 55%;
+        left: -32%;
+        width: fluid(244, 140);
+        transform: rotate(0deg);
+        transform-origin: top left;
+        overflow: hidden;
+
+        @include mobile {
+            width: fluid(264, 140);
+            height: auto;
+        }
+            
+        &.animate {
+          animation: wobble 2.5s 1.5s forwards;
+        }
+    }
+
+    @keyframes wobble {
+        0% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(12deg);
+        }
+        50% {
+          transform: rotate(6deg);
+        }
+        75% {
+          transform: rotate(10deg);
+        }
+        100% {
+          transform: rotate(8deg);
+        }
+    }
+
+    &__image-description {
+        @include fluid-text(64, 40);
+        position: absolute;
+        top: -3%;
+        left: -20%;
+        z-index: 11;
+
+        font-family: var(--font-family-third);
+        transform: rotate(-20deg);
+        color: var(--color-accent);
+
+        @include mobile {
+            top: -1%;
+        }
+    }
+
+    &__body {
+        max-width: rem(350);
+
+        @include tablet {
+            max-width: rem(550);
+            margin-left: fluid(-160, -120);
+            padding-left: rem(25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: fluid(20, 10);
+        }
+    }
+
+    &__title {
+        margin-bottom: fluid(16, 9);
+        @include tablet {
+            text-align: center;
+        }
+    }
+
+    &__description {
+        color: var(--color-dark);
+        margin-bottom: rem(48);
+
+        @include tablet {
+            margin-bottom: rem(20);
+        }
+    }
+
+    &__button {
+        position: relative;
+        z-index: 10;
+    }
+
+}

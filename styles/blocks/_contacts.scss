@@ -1,0 +1,134 @@
+@use '../helpers' as *;
+
+
+.contacts {
+    margin-top: fluid(75, 40);
+    margin-bottom: fluid(100, 10);
+
+    &-inner {
+        display: flex;
+        justify-content: center;
+        column-gap: rem(170);
+
+        @media(max-width: 1200px) {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: max-content;
+        }
+    }
+
+    &__header {
+
+        &:last-child {
+            align-items: end;
+        }
+    }
+
+    &__title {
+        color: var(--color-dark);
+        margin-bottom: rem(15);
+    }
+
+    &__description {
+        color: var(--color-dark);
+        max-width: rem(330);
+        margin-bottom: fluid(50, 20);
+    }
+
+    &__qr-wrapper {
+        position: relative;
+        right: rem(-50);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        @media(max-width: 1200px) {
+            display: none;
+        }
+    }
+
+    &__body {
+        position: relative;
+
+        &::before {
+            position: absolute;
+            content: '';
+            top: 0;
+            left: -30%;
+            width: rem(439);
+            height: rem(204);
+            background-image: url("../images/contacts/contacts-decor.svg");
+            background-repeat: no-repeat;
+            background-size: contain;
+
+            @media(max-width: 1200px) {
+                display: none;
+            }
+        }
+
+        &-bg-img {
+            width: rem(630);
+            object-fit: contain;
+
+            @media(max-width: 1200px) {
+                flex-direction: column;
+            }
+        }
+
+        &-info-social {
+            position: absolute;
+            top: 40%;
+            left: 20%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            row-gap: fluid(6, 0);
+            transform: rotate(-3.64deg);
+
+            &-title {
+                font-weight: 400;
+                margin-bottom: rem(5);
+
+                @include mobile {
+                    @include fluid-text(20, 12);
+                }
+            }
+
+            &-link {
+                color: var(--color-dark);
+                @include mobile {
+                    @include fluid-text(20, 10);
+                }
+            }
+        }
+
+        &-info-hours {
+            position: absolute;
+            top: 30%;
+            right: 23%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            row-gap: rem(6);
+            transform: rotate(6deg);
+
+            &-title {
+                font-weight: 400;
+                margin-bottom: rem(5);
+
+                @include mobile {
+                    @include fluid-text(20, 12);
+                }
+            }
+
+            &-description {
+                color: var(--color-dark);
+                @include mobile {
+                    @include fluid-text(20, 10);
+                }
+            }
+        }
+
+    }
+}

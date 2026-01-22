@@ -1,0 +1,274 @@
+@use '../helpers' as *;
+
+.cart {
+    margin-top: fluid(55, 35);
+    margin-bottom: fluid(100, 50);
+    color: var(--color-dark);
+
+    &-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__header {
+        display: flex;
+        flex-direction: column;
+        row-gap: fluid(20, 5);
+        text-align: center;
+        color: var(--color-dark);
+        margin-bottom: fluid(55, 30);
+    }
+
+    &__main {
+        display: flex;
+        column-gap: fluid(130, 100);
+
+        @include tablet {
+            flex-direction: column-reverse;
+            row-gap: fluid(60, 20);
+        }
+    }
+
+    &__form {
+
+        &-title {
+            @include fluid-text(36, 30);
+            font-family: var(--font-family-4);
+            margin-bottom: fluid(30, 20);
+        }
+
+        &-fields {
+            display: flex;
+            flex-direction: column;
+            row-gap: rem(17);
+        }
+
+        &-row {
+            display: flex;
+            column-gap: rem(15);
+            flex-wrap: nowrap;
+        }
+
+        &-input {
+            border: rem(1) solid var(--color-primary);
+            border-radius: rem(8);
+            padding: rem(10);
+            background-color: var(--color-bg);
+            width: 100%;
+
+            &::placeholder {
+                color: var(--color-primary);
+                opacity: 0.5;
+            }
+
+            &-address {
+                width: 100%;
+                margin-bottom: rem(30);
+            }
+        }
+
+        &-group-title {
+            @include fluid-text(36, 30);
+            font-family: var(--font-family-4);
+            font-weight: 400;
+            margin-bottom: rem(26);
+        }
+
+        &-radio-group {
+            display: flex;
+            flex-direction: column;
+            row-gap: rem(17);
+
+            &:not(:last-child) {
+                margin-bottom: fluid(30, 20);
+            }
+
+            &:last-child {
+                margin-bottom: rem(20);
+            }
+        }
+
+        &-radio {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+
+            &:checked + .cart__form-radio-label::after{
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            &:disabled + .cart__form-radio-label {
+              opacity: 0.5;
+              cursor: not-allowed;
+            }
+        }
+
+        &-radio-label {
+            display: flex;
+            align-items: center;
+            max-width: max-content;
+            gap: 12px;
+
+            cursor: pointer;
+            position: relative;
+            font-size: 16px;
+            color: #333;
+            transition: color 0.2s;
+
+            &::before {
+                content: '';
+                display: block;
+                width: 23px;
+                height: 23px;
+                border: 1px solid var(--color-primary);
+                border-radius: 50%;
+                flex-shrink: 0;
+                transition: border-color 0.2s;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: rem(4);
+                left: rem(4);
+                width: rem(15);
+                height: rem(15);
+                border-radius: 50%;
+                background-color: #bca798;
+                opacity: 0;
+                transition: opacity 0.2s, transform 0.2s;
+            }
+
+            &:hover::before {
+              border-color: #8b2e3c;
+            }
+        }
+
+        &-comment-btn {
+            color: var(--color-primary);
+            display: flex;
+            max-width: max-content;
+            margin-bottom: rem(20);
+            text-decoration: underline;
+        }
+
+        &-submit-button {
+
+            @include hover {
+                .cart__form-submit-button-text {
+                    color: var(--color-primary);
+                }
+            }
+
+            &-text {
+                padding-block: fluid(11, 5);
+                padding-inline: fluid(46, 23);
+                font-size: rem(14);
+            }
+        }
+    }
+
+    &__body {
+
+        &-title {
+            margin-bottom: fluid(35, 20);
+        }
+
+        &-list {
+            margin-bottom: fluid(35, 25);
+        }
+    }
+
+    &-total {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+
+        &__list {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+            row-gap: rem(10);
+        }
+        
+        &__row {
+            display: flex;
+            column-gap: rem(5);
+        }
+    }
+}
+
+.cart-item {
+    display: flex;
+    column-gap: rem(30);
+    padding-block: fluid(35, 25);
+    border-top: rem(1) solid var(--color-primary);
+
+    &:last-child {
+        border-bottom: rem(1) solid var(--color-primary);
+    }
+
+    &__image {
+        min-width: rem(140);
+    }
+
+    &__img{
+        border-radius: rem(5);
+        width: rem(140);
+        height: rem(154);
+        object-fit: cover;
+    }
+
+    &__content {
+        max-width: rem(252);
+
+        &-wrapper {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+    }
+
+    &__title {
+        @include fluid-text(32, 25);
+        font-family: var(--font-family-4);
+        font-weight: 400;
+        line-height: 130%;
+        margin-bottom: rem(8);
+    }
+
+    &__description {
+        margin-bottom: rem(28);
+    }
+
+    &__controls {
+        display: flex;
+        align-items: center;
+        column-gap: rem(8);
+    }
+
+    &__quantity {
+        left: rem(4);
+    }
+
+    &__btn--minus {
+        @include square(rem(30));
+    }
+
+    &__btn--plus {
+        @include square(rem(30));
+    }
+
+    &__remove-price {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        & svg {
+            color: var(--color-dark);
+        }
+    }
+}

@@ -1,0 +1,164 @@
+@use '../helpers' as *;
+
+.mission {
+    margin-bottom: fluid(100, 50);
+
+    &-inner {
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(82);
+
+        @include tablet {
+            row-gap: rem(10);
+        }
+    }
+
+    &__header {
+        position: relative;
+
+        &-images-wrapper {
+            position: absolute;
+            top: 0;
+            right: 5%;
+
+            @include tablet {
+                position: relative;
+            }
+        }
+
+        @include tablet {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @include mobile {
+            flex-direction: column;
+        }
+
+        &-body {
+            
+            @include mobile {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        &-image-main {
+            width: fluid(319, 269);
+            height: fluid(360, 310);
+
+            @include mobile {
+                display: none;
+            }
+        }
+
+        &-image-child {
+            position: absolute;
+            bottom: -30%;
+            right: -20%;
+            width: fluid(199, 149);
+            height: fluid(266, 260);
+
+            @include tablet {
+                display: none;
+            }
+        }
+    }
+
+    &__title {
+        margin-bottom: fluid(24, 10);
+    }
+
+    &__subtitle-child {
+        max-width: rem(381);
+    }
+
+    &__description {
+        color: var(--color-dark);
+        max-width: rem(381);
+
+        @include mobile {
+            max-width: rem(500);
+            margin-bottom: rem(24);
+        }
+    }
+
+    &__body {
+        display: flex;
+        column-gap: fluid(130, 50);
+        align-items: center;
+
+        &-image {
+            width: fluid(383, 283);
+            height: fluid(479, 379);
+            
+            @include mobile {
+                margin-bottom: rem(30);
+            }
+        }
+
+        @include mobile {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    &__missions {
+        position: relative;
+
+        &::before {
+            position: absolute;
+            content: '';
+            bottom: 0;
+            right: -45%;
+            width: fluid(124, 94);
+            height: fluid(163, 133);
+            background-image: url("../images/mission/mission-illustration-zayac.svg");
+            background-repeat: no-repeat;
+            background-size: contain;
+
+            @include tablet {
+                display: none;
+            }
+        }
+
+        @include mobile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        &-subtitle {
+            @include fluid-text(20, 18);
+            max-width: rem(228);
+            line-height: 120%;
+            margin-bottom: fluid(28, 20);
+        }
+
+        &-list {
+            display: flex;
+            flex-direction: column;
+            row-gap: fluid(30, 20);
+            margin-bottom: fluid(50, 20);
+        }
+
+        &-item {
+            color: var(--color-dark);
+
+            &-accent {
+                @include fluid-text(40, 30);
+
+                font-family: var(--font-family-third);
+                color: var(--color-primary);
+                margin-right: rem(10);
+            }
+        }
+
+        &-extra {
+            @include fluid-text(55, 30);
+            font-family: var(--font-family-second);
+        }
+        
+    }
+    
+}
